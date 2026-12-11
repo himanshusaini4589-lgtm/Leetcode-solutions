@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>using namespace std; const int MOD = 1e9 + 7; int main() {    int n, k;    cin >> n >> k;     vector<long long> dp(n + 1, 1);   // length 1: har j par 1 sequence    dp[0] = 0;     for (int i = 2; i <= k; i++) {        vector<long long> nxt(n + 1, 0);        for (int j = 1; j <= n; j++) {            for (int m = j; m <= n; m += j) {                nxt[m] += dp[j];                if (nxt[m] >= MOD) nxt[m] -= MOD;            }        }        dp = nxt;    }     long long ans = 0;    for (int j = 1; j <= n; j++) ans = (ans + dp[j]) % MOD;    cout << ans << "\n";    return 0;}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
