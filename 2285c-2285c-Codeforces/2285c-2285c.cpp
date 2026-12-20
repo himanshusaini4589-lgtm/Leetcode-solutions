@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>using namespace std; typedef long long ll; const int MOD = 1e9 + 7; ll binpow(ll a, ll b) {    ll res = 1;     while (b > 0) {        if (b & 1)            res = (res * a) % MOD;         a = (a * a) % MOD;        b >>= 1;    }     return res;} void solve() {    int n;    cin >> n;     vector<ll> a(n);     for (int i = 0; i < n; i++)        cin >> a[i];     sort(a.rbegin(), a.rend());     ll ans = 1;     for (int i = 0; i < n; i++) {        if (i + 1 < n && a[i] == a[i + 1])            break;         ans = (ans + binpow(a[i] - 1, i + 1)) % MOD;    }     cout << ans << '\n';} int main() {    ios::sync_with_stdio(false);    cin.tie(NULL);     int t;    cin >> t;     while (t--)        solve();}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
